@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLAMORA | My Glam</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+body{background:#FFF9F7;color:#242124;font-family:Poppins,sans-serif}
+h1,h2,h3,.logo{font-family:"Playfair Display",serif}
+a{text-decoration:none;color:inherit}
+.top,footer{background:#242124;color:white;padding:12px}
+.top{font-size:10px;letter-spacing:3px}
+.logo{font-size:clamp(35px,6vw,65px);letter-spacing:8px}
+.slogan,em{color:#a66b80;font-style:italic}
+nav{background:#FFF9F7;border-block:1px solid #eadce1}
+.nav-link{font-size:11px;letter-spacing:2px;margin:0 12px}
+.active{color:#a66b80!important}
+.hero{background:#F5DDE5}
+.hero h1{font-size:clamp(45px,6vw,80px)}
+.hero img{width:100%;height:420px;object-fit:cover}
+.panel{background:white;border:1px solid #eadce1;padding:25px;margin-bottom:20px}
+.swatch{width:85px;height:85px;border-radius:50%;margin:12px auto;border:5px solid white;box-shadow:0 0 0 1px #eadce1}
+.step{padding:20px 0;border-bottom:1px solid #eadce1}
+.step input{accent-color:#a66b80;width:20px;height:20px}
+.step:has(input:checked){opacity:.5}
+aside{background:#F5DDE5;padding:25px;position:sticky;top:80px}
+.btn-glam{display:inline-block;background:#242124;color:white;border:0;padding:16px 25px;font-size:11px;letter-spacing:2px}
+.btn-glam:hover{background:#98794f;color:white}
+.rescue{background:#242124;color:white;padding:50px 20px}
+footer{padding:40px 20px}
+.social a{color:#E8B7C8;font-size:23px;margin:10px}
+small{font-size:11px}
+@media(max-width:768px){aside{position:static}.hero img{height:330px}}
+@media print{nav,footer,.top,.rescue,button{display:none!important}}
+</style>
+</head>
+<body>
+<div class="top text-center">YOUR BEAUTY. YOUR STYLE. YOUR GLOW. ✦</div>
+<header class="text-center py-4">
+<div class="logo">GLAMORA<span style="color:#C8A96B">✦</span></div>
+<div class="slogan">The glow is yours.</div>
+</header>
+<nav class="navbar navbar-expand-lg sticky-top">
+<div class="container justify-content-center">
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse justify-content-center" id="menu">
+<a class="nav-link" href="index.html">HOME</a>
+<a class="nav-link" href="my-style.html">MY STYLE</a>
+<a class="nav-link" href="my-beauty-kit.html">MY BEAUTY KIT</a>
+<a class="nav-link active" href="my-glam.html">MY GLAM</a>
+<a class="nav-link" href="glam-rescue.html">GLAM RESCUE</a>
+</div></div></nav>
+<div id="empty" class="container text-center py-5 d-none">
+<h1>Let's create your look first.</h1>
+<p>Completa tus preferencias y selecciona tus productos.</p>
+<a href="my-style.html" class="btn-glam">MY STYLE</a>
+<a href="my-beauty-kit.html" class="btn-glam">MY BEAUTY KIT</a>
+</div>
+<main id="content">
+<section class="hero row g-0 align-items-center">
+<div class="col-lg-6 p-5">
+<small>STEP 03 — YOUR PERSONALIZED LOOK</small>
+<h1 id="lookName" class="my-3"></h1>
+<p>Un maquillaje creado para tu estilo, tus planes y tu belleza.</p>
+<div id="summary"></div>
+</div>
+<div class="col-lg-6">
+<img id="lookPhoto" alt="Inspiración del maquillaje">
+</div>
+</section>
+<div class="container py-5">
+<div class="text-center mb-5">
+<small>YOUR PERSONAL BEAUTY EXPERIENCE</small>
+<h2 class="display-5 mt-3">It's your time to glow.</h2>
+</div>
+<div class="row g-4">
+<div class="col-lg-8">
+<section class="panel">
+<h3>Your Color Palette</h3>
+<div class="row text-center" id="palette"></div>
+</section>
+<section class="panel">
+<h3>Step by Step</h3>
+<p>Sigue esta guía y marca cada paso que completes.</p>
+<div id="steps"></div>
+</section>
+</div>
+<div class="col-lg-4">
+<aside>
+<h2>Your Glam ♡</h2>
+<p id="time"></p>
+<hr>
+<h3>Beauty Essentials</h3>
+<div id="products"></div>
+<hr>
+<p id="progressText">0% completado</p>
+<div class="progress mb-4" style="height:7px">
+<div id="progress" class="progress-bar" style="background:#a66b80"></div>
+</div>
+<button class="btn-glam w-100" onclick="window.print()">SAVE MY LOOK</button>
+</aside>
+</div></div></div>
+<section class="rescue text-center">
+<small>BEAUTY WITHOUT LIMITS</small>
+<h2 class="display-5 my-3">Plans changed?</h2>
+<p>Adapta tu maquillaje sin comenzar desde cero.</p>
+<a href="glam-rescue.html" class="btn-glam" style="background:#E8B7C8;color:#242124">NEED A GLAM RESCUE? →</a>
+</section>
+</main>
+<footer class="text-center">
+<div class="logo" style="font-size:35px">GLAMORA ✦</div>
+<div class="slogan">The glow is yours.</div>
+<div class="social my-3">
+<a href="https://www.instagram.com/"><i class="bi bi-instagram"></i></a>
+<a href="https://www.tiktok.com/"><i class="bi bi-tiktok"></i></a>
+<a href="https://www.pinterest.com/"><i class="bi bi-pinterest"></i></a>
+</div>
+<small>© 2026 GLAMORA. Todos los derechos reservados.</small>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const style=JSON.parse(localStorage.getItem("glamoraStyle")||"{}");
+const kit=JSON.parse(localStorage.getItem("glamoraKit")||'{"products":[],"shades":[]}');
+const catalog={base:"Base",corrector:"Corrector",rubor:"Rubor",bronzer:"Bronzer",iluminador:"Iluminador",polvo:"Polvo compacto",sombras:"Sombras",delineador:"Delineador",mascara:"Máscara de pestañas",cejas:"Lápiz para cejas",labial:"Labial",gloss:"Gloss","delineador-labios":"Delineador de labios"};
+const photos={
+Natural:"https://images.pexels.com/photos/3762879/pexels-photo-3762879.jpeg?w=900",
+"Soft Glam":"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=900",
+"Full Glam":"https://images.pexels.com/photos/3373716/pexels-photo-3373716.jpeg?w=900",
+Romántico:"https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=900",
+Elegante:"https://images.pexels.com/photos/3065209/pexels-photo-3065209.jpeg?w=900",
+Atrevido:"https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=900"
+};
+const colors={Rosa:"#C87F99",Café:"#895E48",Rojo:"#A6374D",Durazno:"#E7A58B"};
+function createLook(){
+if(!["occasion","outfit","style","time"].every(k=>style[k])||!kit.products.length||!kit.shades.length){
+$("content").classList.add("d-none");
+$("empty").classList.remove("d-none");
+return;
+}
+const names={Negro:"Midnight",Blanco:"Pearl",Beige:"Golden",Rosa:"Rosé",Rojo:"Cherry",Azul:"Moonlight",Verde:"Emerald",Morado:"Velvet"};
+let name=(names[style.outfit]||"Signature")+" "+style.style+" Glow";
+if(style.occasion==="Boda"&&style.outfit==="Azul"&&style.style==="Soft Glam")name="Midnight Soft Glam";
+$("lookName").textContent=name;
+$("lookPhoto").src=photos[style.style];
+$("summary").textContent=[style.occasion,style.outfit,style.style,style.time+" min"].join(" ✦ ");
+$("time").textContent="Tiempo disponible: "+style.time+" minutos";
+const preferred={
+Negro:["Café","Rojo","Rosa","Durazno"],Blanco:["Durazno","Rosa","Café","Rojo"],
+Beige:["Café","Durazno","Rosa","Rojo"],Rosa:["Rosa","Café","Durazno","Rojo"],
+Rojo:["Café","Rojo","Durazno","Rosa"],Azul:["Café","Rosa","Durazno","Rojo"],
+Verde:["Café","Durazno","Rosa","Rojo"],Morado:["Rosa","Café","Durazno","Rojo"]
+};
+const tones=(preferred[style.outfit]||Object.keys(colors)).filter(t=>kit.shades.includes(t));
+const eyes=tones.find(t=>t!=="Rojo");
+const cheeks=tones.find(t=>t==="Rosa"||t==="Durazno"||t==="Rojo");
+const lips=["Full Glam","Atrevido"].includes(style.style)&&tones.includes("Rojo")?"Rojo":tones[0];
+const palette={Ojos:eyes,Mejillas:cheeks,Labios:lips};
+$("palette").innerHTML=Object.entries(palette).map(([zone,tone])=>`<div class="col-4"><div class="swatch" style="background:${colors[tone]||"#FFF9F7"}"></div><b>${zone}</b><p>${tone||"Natural"}</p></div>`).join("");
+let available=[...kit.products];
+if(Number(style.time)===10){
+const essential=["corrector","base","rubor","mascara","labial","gloss"];
+const quick=essential.filter(p=>available.includes(p));
+if(quick.length)available=quick;
+}
+const guide=[
+["Prepara tu piel",["base","corrector","polvo"],"Aplica los productos disponibles y difumina para un acabado uniforme."],
+["Realza tu mirada",["sombras","delineador","mascara","cejas"],"Define tu mirada con un acabado "+style.style.toLowerCase()+"."],
+["Ilumina tu rostro",["rubor","bronzer","iluminador"],"Aplica los productos disponibles de manera suave y difumina."],
+["Finaliza tus labios",["labial","gloss","delineador-labios"],"Completa tu look con el tono de labios recomendado."]
+];
+const steps=guide.map(([title,ids,text])=>({title,products:ids.filter(p=>available.includes(p)),text})).filter(s=>s.products.length);
+$("steps").innerHTML=steps.map((s,i)=>`<article class="step"><div class="d-flex gap-3"><input type="checkbox" onchange="updateProgress()"><div><h3>${i+1}. ${s.title}</h3><p>${s.text}</p><small>${s.products.map(p=>catalog[p]).join(" · ")}</small></div></div></article>`).join("");
+$("products").innerHTML=available.map(p=>`<p><i class="bi bi-check2-circle"></i> ${catalog[p]}</p>`).join("");
+localStorage.setItem("glamoraLook",JSON.stringify({name,style,products:available,palette,steps}));
+}
+function updateProgress(){
+const all=document.querySelectorAll(".step input").length;
+const done=document.querySelectorAll(".step input:checked").length;
+const percent=all?Math.round(done/all*100):0;
+$("progress").style.width=percent+"%";
+$("progressText").textContent=percent+"% completado";
+}
+createLook();
+</script>
+</body>
+</html>

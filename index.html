@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLAMORA | The glow is yours</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--rosa:#E8B7C8;--perla:#FFF9F7;--negro:#242124;--nude:#F5DDE5;--oro:#C8A96B}
+body{background:var(--perla);color:var(--negro);font-family:Poppins,sans-serif}
+h1,h2,h3,.logo{font-family:"Playfair Display",serif}
+a{text-decoration:none;color:inherit}
+.top{background:var(--negro);color:white;font-size:10px;letter-spacing:3px;padding:12px}
+.logo{font-size:clamp(35px,6vw,65px);letter-spacing:8px}
+.slogan{color:#98794f;font-family:"Playfair Display";font-style:italic}
+.navbar{background:var(--perla);border-block:1px solid #e8d9d9}
+.nav-link{font-size:11px;letter-spacing:2px;margin:0 12px}
+.nav-link:hover,.active{color:#a66b80!important}
+.hero{background:var(--nude)}
+.hero h1{font-size:clamp(45px,6vw,85px)}
+em{color:#a66b80}
+.hero img{width:100%;height:520px;object-fit:cover}
+.eyebrow{font-size:10px;letter-spacing:3px;color:#98794f}
+.btn-glam{display:inline-block;background:var(--negro);color:white;padding:17px 28px;font-size:11px;letter-spacing:2px;transition:.3s}
+.btn-glam:hover{background:#98794f;color:white;transform:translateY(-3px)}
+.step{background:white;border:1px solid #eadce1;padding:30px 20px;height:100%;transition:.3s}
+.step:hover{transform:translateY(-6px);border-color:var(--oro)}
+.step i{font-size:32px;color:#a66b80}
+.step h3{font-size:23px;margin:20px 0}
+p{font-size:13px;line-height:1.9}
+.about{background:var(--nude)}
+.about img{width:100%;height:380px;object-fit:cover}
+footer{background:var(--negro);color:white;padding:45px 20px}
+footer a{margin:10px;font-size:12px}
+.social a{font-size:22px;color:var(--rosa)}
+@media(max-width:768px){.hero img{height:350px}.nav-link{text-align:center}}
+</style>
+</head>
+<body>
+<div class="top text-center">YOUR BEAUTY. YOUR STYLE. YOUR GLOW. ✦</div>
+<header class="text-center py-4">
+<div class="logo">GLAMORA<span style="color:#C8A96B">✦</span></div>
+<div class="slogan">The glow is yours.</div>
+</header>
+<nav class="navbar navbar-expand-lg sticky-top">
+<div class="container justify-content-center">
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Abrir menú"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse justify-content-center" id="menu">
+<a class="nav-link active" href="index.html">HOME</a>
+<a class="nav-link" href="my-style.html">MY STYLE</a>
+<a class="nav-link" href="my-beauty-kit.html">MY BEAUTY KIT</a>
+<a class="nav-link" href="my-glam.html">MY GLAM</a>
+<a class="nav-link" href="glam-rescue.html">GLAM RESCUE</a>
+</div>
+</div>
+</nav>
+<main>
+<section class="hero row g-0 align-items-center">
+<div class="col-lg-6 p-5">
+<span class="eyebrow">YOUR PERSONAL BEAUTY EXPERIENCE</span>
+<h1 class="my-4">Your next iconic <em>look starts here.</em></h1>
+<p>Descubre un maquillaje inspirado en tu estilo, tus planes y los productos que ya tienes. Porque cada versión de ti merece brillar.</p>
+<a href="my-style.html" class="btn-glam" id="start">CREATE MY LOOK <i class="bi bi-arrow-right"></i></a>
+</div>
+<div class="col-lg-6">
+<img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=85" alt="Inspiración de belleza">
+</div>
+</section>
+<section class="container py-5 text-center">
+<span class="eyebrow">YOUR BEAUTY JOURNEY</span>
+<h2 class="display-5 my-3">How It Works</h2>
+<p>Cuatro pasos para descubrir tu maquillaje ideal.</p>
+<div class="row g-3 mt-4" id="steps"></div>
+</section>
+<section class="about row g-0 align-items-center">
+<div class="col-lg-6">
+<img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1000&q=85" alt="Productos de maquillaje">
+</div>
+<div class="col-lg-6 p-5">
+<span class="eyebrow">THE GLAMORA EXPERIENCE</span>
+<h2 class="display-5 my-3">Beauty made <em>for you.</em></h2>
+<p>GLAMORA es un espacio diseñado para ayudarte a encontrar el maquillaje ideal según tu ocasión, outfit, estilo y tiempo disponible.</p>
+<p>Utiliza los productos que ya tienes, ahorra tiempo y descubre nuevas formas de expresar tu personalidad.</p>
+<a href="my-style.html" class="btn-glam">FIND YOUR GLOW</a>
+</div>
+</section>
+<section class="text-center py-5">
+<span class="eyebrow">A LITTLE REMINDER</span>
+<h2 class="display-5 my-4">Your beauty. <em>Your rules.</em></h2>
+<a href="my-style.html" class="btn-glam">LET'S GET GLAM</a>
+</section>
+</main>
+<footer class="text-center">
+<div class="logo" style="font-size:35px">GLAMORA ✦</div>
+<div class="slogan">The glow is yours.</div>
+<div class="social my-4">
+<a href="https://www.instagram.com/" target="_blank"><i class="bi bi-instagram"></i></a>
+<a href="https://www.tiktok.com/" target="_blank"><i class="bi bi-tiktok"></i></a>
+<a href="https://www.pinterest.com/" target="_blank"><i class="bi bi-pinterest"></i></a>
+</div>
+<div>
+<a href="index.html">HOME</a>
+<a href="my-style.html">MY STYLE</a>
+<a href="my-beauty-kit.html">MY BEAUTY KIT</a>
+<a href="my-glam.html">MY GLAM</a>
+<a href="glam-rescue.html">GLAM RESCUE</a>
+</div>
+<hr>
+<small>© 2026 GLAMORA. Todos los derechos reservados.</small>
+</footer>
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+<div class="toast" id="welcome">
+<div class="toast-header">
+<strong class="me-auto">GLAMORA ♡</strong>
+<button class="btn-close" data-bs-dismiss="toast"></button>
+</div>
+<div class="toast-body">¡Bienvenida! Descubre tu maquillaje ideal.</div>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const pasos=[
+["calendar-heart","01. My Style","Selecciona tu ocasión y estilo."],
+["bag-heart","02. My Beauty Kit","Elige los productos que tienes disponibles."],
+["stars","03. My Glam","Descubre tu maquillaje personalizado."],
+["heart","04. Glam Rescue","Adáptalo si tus planes cambian."]
+];
+document.getElementById("steps").innerHTML=pasos.map(p=>`
+<div class="col-6 col-lg-3">
+<article class="step">
+<i class="bi bi-${p[0]}"></i>
+<h3>${p[1]}</h3><p>${p[2]}</p>
+</article></div>`).join("");
+document.getElementById("start").onclick=()=>localStorage.setItem("glamoraStarted","true");
+if(!sessionStorage.getItem("glamoraWelcome")){
+new bootstrap.Toast(document.getElementById("welcome")).show();
+sessionStorage.setItem("glamoraWelcome","true");
+}
+</script>
+</body>
+</html>

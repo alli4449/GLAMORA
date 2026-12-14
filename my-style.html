@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLAMORA | My Style</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+body{background:#FFF9F7;color:#242124;font-family:Poppins,sans-serif}
+h1,h2,h3,.logo{font-family:"Playfair Display",serif}
+a{text-decoration:none;color:inherit}
+.top,footer{background:#242124;color:white;padding:12px}
+.top{font-size:10px;letter-spacing:3px}
+.logo{font-size:clamp(35px,6vw,65px);letter-spacing:8px}
+.slogan,em{color:#a66b80;font-style:italic}
+nav{background:#FFF9F7;border-block:1px solid #eadce1}
+.nav-link{font-size:11px;letter-spacing:2px;margin:0 12px}
+.active{color:#a66b80!important}
+.hero{background:#F5DDE5}
+.hero h1{font-size:clamp(50px,7vw,85px)}
+.hero img{width:100%;height:330px;object-fit:cover}
+.panel{background:white;border:1px solid #eadce1;padding:25px;margin-bottom:20px}
+.option{background:#FFF9F7;border:1px solid #eadce1;padding:12px 18px;margin:5px;font-size:12px;transition:.3s}
+.option:hover,.selected{background:#F5DDE5;border-color:#a66b80}
+.style-card{width:100%;background:white;border:1px solid #eadce1;padding:8px}
+.style-card img{width:100%;height:170px;object-fit:cover}
+.style-card.selected{border:2px solid #a66b80;background:#F5DDE5}
+aside{background:#F5DDE5;padding:25px;position:sticky;top:80px}
+aside img{width:100%;height:230px;object-fit:cover}
+.btn-glam{background:#242124;color:white;border:0;padding:16px 25px;font-size:11px;letter-spacing:2px}
+.btn-glam:hover{background:#98794f;color:white}
+small{font-size:11px}
+footer{padding:40px 20px}
+.social a{color:#E8B7C8;font-size:23px;margin:10px}
+@media(max-width:768px){aside{position:static}.style-card img{height:140px}}
+</style>
+</head>
+<body>
+<div class="top text-center">YOUR BEAUTY. YOUR STYLE. YOUR GLOW. ✦</div>
+<header class="text-center py-4">
+<div class="logo">GLAMORA<span style="color:#C8A96B">✦</span></div>
+<div class="slogan">The glow is yours.</div>
+</header>
+<nav class="navbar navbar-expand-lg sticky-top">
+<div class="container justify-content-center">
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse justify-content-center" id="menu">
+<a class="nav-link" href="index.html">HOME</a>
+<a class="nav-link active" href="my-style.html">MY STYLE</a>
+<a class="nav-link" href="my-beauty-kit.html">MY BEAUTY KIT</a>
+<a class="nav-link" href="my-glam.html">MY GLAM</a>
+<a class="nav-link" href="glam-rescue.html">GLAM RESCUE</a>
+</div></div></nav>
+<section class="hero row g-0 align-items-center">
+<div class="col-lg-6 p-5">
+<small>STEP 01 — YOUR BEAUTY JOURNEY</small>
+<h1>My <em>Style.</em></h1>
+<p>Cuéntanos sobre tus planes y descubre un maquillaje inspirado en ti.</p>
+</div>
+<div class="col-lg-6">
+<img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=1200&q=85" alt="Maquillaje">
+</div>
+</section>
+<main class="container py-5">
+<div class="text-center mb-5">
+<small>01 MY STYLE — 02 MY BEAUTY KIT — 03 MY GLAM</small>
+<h2 class="display-5 mt-3">Let's create your look.</h2>
+</div>
+<div class="row g-4">
+<div class="col-lg-8">
+<section class="panel">
+<h3>01. What's the occasion?</h3>
+<p>Selecciona el evento para el que te estás preparando.</p>
+<div id="occasion"></div>
+</section>
+<section class="panel">
+<h3>02. Match My Outfit</h3>
+<p>Selecciona el color de tu outfit.</p>
+<div id="outfit"></div>
+<hr>
+<label class="form-label">¿No sabes qué color elegir? Sube una fotografía.</label>
+<input type="file" id="photo" accept="image/*" class="form-control">
+<img id="preview" class="mt-3" style="max-width:180px;display:none">
+<p id="suggestion" class="mt-3 text-secondary"></p>
+</section>
+<section class="panel">
+<h3>03. Find your style</h3>
+<p>Elige el maquillaje que más te represente.</p>
+<div class="row g-3" id="styles"></div>
+</section>
+<section class="panel">
+<h3>04. How much time do you have?</h3>
+<div id="time"></div>
+</section>
+</div>
+<div class="col-lg-4">
+<aside>
+<h2>Your Look ♡</h2>
+<img id="lookPhoto" src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=800&q=85" alt="Inspiración">
+<div id="summary" class="my-4"></div>
+<div class="progress mb-4" style="height:6px">
+<div id="progress" class="progress-bar" style="background:#a66b80"></div>
+</div>
+<button class="btn-glam w-100" onclick="next()">NEXT: MY BEAUTY KIT →</button>
+<button class="btn btn-sm w-100 mt-3" onclick="resetStyle()">Limpiar selección</button>
+</aside>
+</div></div>
+</main>
+<footer class="text-center">
+<div class="logo" style="font-size:35px">GLAMORA ✦</div>
+<div class="slogan">The glow is yours.</div>
+<div class="social my-3">
+<a href="https://www.instagram.com/"><i class="bi bi-instagram"></i></a>
+<a href="https://www.tiktok.com/"><i class="bi bi-tiktok"></i></a>
+<a href="https://www.pinterest.com/"><i class="bi bi-pinterest"></i></a>
+</div>
+<small>© 2026 GLAMORA. Todos los derechos reservados.</small>
+</footer>
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+<div class="toast" id="toast"><div class="toast-body" id="message"></div></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let data=JSON.parse(localStorage.getItem("glamoraStyle")||"{}");
+const photos={
+"Natural":"https://images.pexels.com/photos/3762879/pexels-photo-3762879.jpeg?w=600",
+"Soft Glam":"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600",
+"Full Glam":"https://images.pexels.com/photos/3373716/pexels-photo-3373716.jpeg?w=600",
+"Romántico":"https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=600",
+"Elegante":"https://images.pexels.com/photos/3065209/pexels-photo-3065209.jpeg?w=600",
+"Atrevido":"https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600"
+};
+const colors={Negro:[36,33,36],Blanco:[255,255,255],Beige:[215,185,158],Rosa:[232,183,200],Rojo:[165,42,64],Azul:[52,75,120],Verde:[82,115,93],Morado:[148,116,172]};
+const options={
+occasion:["Boda","Fiesta","Concierto","Cita","Evento formal","Salida casual","Maquillaje diario"],
+outfit:Object.keys(colors),time:["10","20","30","45"]
+};
+function render(){
+Object.entries(options).forEach(([key,values])=>{
+$(key).innerHTML=values.map(v=>`<button class="option ${data[key]===v?"selected":""}" onclick="choose('${key}','${v}')">${v}${key==="time"?" min":""}</button>`).join("");
+});
+$("styles").innerHTML=Object.entries(photos).map(([name,url])=>`<div class="col-6 col-md-4"><button class="style-card ${data.style===name?"selected":""}" onclick="choose('style','${name}')"><img src="${url}" alt="${name}"><p class="mt-2 mb-1">${name}</p></button></div>`).join("");
+$("summary").innerHTML=`<p>Ocasión: <b>${data.occasion||"Por elegir"}</b></p><p>Outfit: <b>${data.outfit||"Por elegir"}</b></p><p>Estilo: <b>${data.style||"Por elegir"}</b></p><p>Tiempo: <b>${data.time||"—"} min</b></p>`;
+$("progress").style.width=["occasion","outfit","style","time"].filter(k=>data[k]).length*25+"%";
+$("lookPhoto").src=photos[data.style]||"https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=800";
+}
+function choose(key,value){
+data[key]=value;
+localStorage.setItem("glamoraStyle",JSON.stringify(data));
+render();
+}
+function notify(text){
+$("message").textContent=text;
+new bootstrap.Toast($("toast")).show();
+}
+$("photo").onchange=e=>{
+const file=e.target.files[0];
+if(!file)return;
+const reader=new FileReader();
+reader.onload=()=>{
+$("preview").src=reader.result;
+$("preview").style.display="block";
+const img=new Image();
+img.onload=()=>{
+const canvas=document.createElement("canvas");
+canvas.width=canvas.height=40;
+const ctx=canvas.getContext("2d");
+ctx.drawImage(img,0,0,40,40);
+const pixels=ctx.getImageData(10,10,20,20).data;
+let votes={};
+for(let i=0;i<pixels.length;i+=4){
+const nearest=Object.keys(colors).sort((a,b)=>distance(a,i)-distance(b,i))[0];
+votes[nearest]=(votes[nearest]||0)+1;
+}
+function distance(c,i){return colors[c].reduce((s,v,j)=>s+(v-pixels[i+j])**2,0)}
+const color=Object.keys(votes).sort((a,b)=>votes[b]-votes[a])[0];
+choose("outfit",color);
+$("suggestion").textContent="Color sugerido: "+color+". Puedes cambiarlo manualmente.";
+};
+img.src=reader.result;
+};
+reader.readAsDataURL(file);
+};
+function next(){
+if(!["occasion","outfit","style","time"].every(k=>data[k]))return notify("Completa las cuatro opciones para continuar.");
+location.href="my-beauty-kit.html";
+}
+function resetStyle(){data={};localStorage.removeItem("glamoraStyle");$("photo").value="";$("preview").style.display="none";$("suggestion").textContent="";render()}
+render();
+</script>
+</body>
+</html>

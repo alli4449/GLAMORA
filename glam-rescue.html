@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLAMORA | Glam Rescue</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+body{background:#FFF9F7;color:#242124;font-family:Poppins,sans-serif}
+h1,h2,h3,.logo{font-family:"Playfair Display",serif}
+a{text-decoration:none;color:inherit}
+.top,footer{background:#242124;color:white;padding:12px}
+.top{font-size:10px;letter-spacing:3px}
+.logo{font-size:clamp(35px,6vw,65px);letter-spacing:8px}
+.slogan,em{color:#a66b80;font-style:italic}
+nav{background:#FFF9F7;border-block:1px solid #eadce1}
+.nav-link{font-size:11px;letter-spacing:2px;margin:0 12px}
+.active{color:#a66b80!important}
+.hero{background:#242124;color:white}
+.hero h1{font-size:clamp(45px,6vw,80px)}
+.hero em{color:#E8B7C8}
+.hero img{width:100%;height:380px;object-fit:cover}
+.panel{background:white;border:1px solid #eadce1;padding:30px;margin-bottom:20px}
+.panel i{font-size:30px;color:#a66b80}
+.panel h3{margin:15px 0}
+aside{background:#F5DDE5;padding:25px;position:sticky;top:80px}
+.btn-glam{display:inline-block;background:#242124;color:white;border:0;padding:16px 25px;font-size:11px;letter-spacing:2px}
+.btn-glam:hover{background:#98794f;color:white}
+.form-select,.form-check-input{border-color:#E8B7C8}
+.form-check-input:checked{background-color:#a66b80;border-color:#a66b80}
+footer{padding:40px 20px}
+.social a{color:#E8B7C8;font-size:23px;margin:10px}
+small{font-size:11px}
+@media(max-width:768px){aside{position:static}}
+</style>
+</head>
+<body>
+<div class="top text-center">YOUR BEAUTY. YOUR STYLE. YOUR GLOW. ✦</div>
+<header class="text-center py-4">
+<div class="logo">GLAMORA<span style="color:#C8A96B">✦</span></div>
+<div class="slogan">The glow is yours.</div>
+</header>
+<nav class="navbar navbar-expand-lg sticky-top">
+<div class="container justify-content-center">
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse justify-content-center" id="menu">
+<a class="nav-link" href="index.html">HOME</a>
+<a class="nav-link" href="my-style.html">MY STYLE</a>
+<a class="nav-link" href="my-beauty-kit.html">MY BEAUTY KIT</a>
+<a class="nav-link" href="my-glam.html">MY GLAM</a>
+<a class="nav-link active" href="glam-rescue.html">GLAM RESCUE</a>
+</div></div></nav>
+<section class="hero row g-0 align-items-center">
+<div class="col-lg-6 p-5">
+<small>YOUR BEAUTY EMERGENCY KIT</small>
+<h1 class="my-3">Plans changed? <em>We've got you.</em></h1>
+<p>Porque los planes pueden cambiar, pero tu glow permanece.</p>
+</div>
+<div class="col-lg-6">
+<img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=1200&q=85" alt="Glam Rescue">
+</div>
+</section>
+<main class="container py-5">
+<div class="text-center mb-5">
+<small>BEAUTY WITHOUT LIMITS</small>
+<h2 class="display-5 mt-3">What's your emergency?</h2>
+<p>Adapta tu maquillaje a tus nuevos planes.</p>
+</div>
+<div id="empty" class="text-center d-none">
+<h3>Primero crea tu maquillaje personalizado.</h3>
+<a href="my-style.html" class="btn-glam mt-3">CREATE MY LOOK</a>
+</div>
+<div class="row g-4" id="content">
+<div class="col-lg-8">
+<section class="panel">
+<i class="bi bi-clock"></i>
+<h3>I'm Running Late</h3>
+<p>¿Tienes menos tiempo? Adapta tu maquillaje a los minutos disponibles.</p>
+<select id="newTime" class="form-select mb-3">
+<option value="10">10 minutos</option>
+<option value="20">20 minutos</option>
+<option value="30">30 minutos</option>
+<option value="45">45 minutos</option>
+</select>
+<button class="btn-glam" onclick="changeTime()">ADJUST MY TIME</button>
+</section>
+<section class="panel">
+<i class="bi bi-palette"></i>
+<h3>I Changed My Outfit</h3>
+<p>Selecciona el nuevo color de tu outfit para actualizar tu paleta.</p>
+<select id="newOutfit" class="form-select mb-3"></select>
+<button class="btn-glam" onclick="changeOutfit()">MATCH MY NEW OUTFIT</button>
+</section>
+<section class="panel">
+<i class="bi bi-bag-heart"></i>
+<h3>I'm Missing a Product</h3>
+<p>Selecciona los productos que ya no tienes disponibles.</p>
+<div id="missing" class="mb-3"></div>
+<button class="btn-glam" onclick="replaceProducts()">FIND ALTERNATIVES</button>
+<div id="alternatives" class="mt-3"></div>
+</section>
+</div>
+<div class="col-lg-4">
+<aside>
+<h2>My Glam Rescue ♡</h2>
+<hr>
+<h3>Original Look</h3>
+<div id="original"></div>
+<hr>
+<h3>Updated Look</h3>
+<div id="updated"></div>
+<div id="status" class="my-3"></div>
+<button class="btn-glam w-100 mt-3" onclick="back()">BACK TO MY GLAM →</button>
+</aside>
+</div></div>
+</main>
+<footer class="text-center">
+<div class="logo" style="font-size:35px">GLAMORA ✦</div>
+<div class="slogan">The glow is yours.</div>
+<div class="social my-3">
+<a href="https://www.instagram.com/"><i class="bi bi-instagram"></i></a>
+<a href="https://www.tiktok.com/"><i class="bi bi-tiktok"></i></a>
+<a href="https://www.pinterest.com/"><i class="bi bi-pinterest"></i></a>
+</div>
+<small>© 2026 GLAMORA. Todos los derechos reservados.</small>
+</footer>
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+<div class="toast" id="toast"><div class="toast-body" id="message"></div></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let style=JSON.parse(localStorage.getItem("glamoraStyle")||"{}");
+let kit=JSON.parse(localStorage.getItem("glamoraKit")||'{"products":[],"shades":[]}');
+const look=JSON.parse(localStorage.getItem("glamoraLook")||"{}");
+const catalog={base:"Base",corrector:"Corrector",rubor:"Rubor",bronzer:"Bronzer",iluminador:"Iluminador",polvo:"Polvo compacto",sombras:"Sombras",delineador:"Delineador",mascara:"Máscara de pestañas",cejas:"Lápiz para cejas",labial:"Labial",gloss:"Gloss","delineador-labios":"Delineador de labios"};
+const alternatives={
+base:["corrector"],corrector:["base"],rubor:["bronzer"],bronzer:["rubor"],
+iluminador:["bronzer"],polvo:[],sombras:["delineador"],delineador:["sombras"],
+mascara:[],cejas:[],labial:["gloss"],gloss:["labial"],"delineador-labios":["labial","gloss"]
+};
+const colors=["Negro","Blanco","Beige","Rosa","Rojo","Azul","Verde","Morado"];
+function summary(s){
+return `<p>Ocasión: <b>${s.occasion}</b></p><p>Outfit: <b>${s.outfit}</b></p><p>Estilo: <b>${s.style}</b></p><p>Tiempo: <b>${s.time} min</b></p>`;
+}
+function init(){
+if(!look.name||!style.occasion||!kit.products.length){
+$("content").classList.add("d-none");
+$("empty").classList.remove("d-none");
+return;
+}
+$("original").innerHTML=`<p><b>${look.name}</b></p>`+summary(style);
+$("newTime").value=style.time;
+$("newOutfit").innerHTML=colors.map(c=>`<option>${c}</option>`).join("");
+$("newOutfit").value=style.outfit;
+render();
+}
+function render(){
+$("updated").innerHTML=summary(style)+`<p>${kit.products.length} productos disponibles</p>`;
+$("missing").innerHTML=kit.products.map(p=>`<div class="form-check my-2"><input class="form-check-input missing" type="checkbox" value="${p}" id="${p}"><label class="form-check-label" for="${p}">${catalog[p]}</label></div>`).join("");
+}
+function save(message){
+localStorage.setItem("glamoraStyle",JSON.stringify(style));
+localStorage.setItem("glamoraKit",JSON.stringify(kit));
+$("status").textContent="✓ "+message;
+notify(message);
+render();
+}
+function notify(text){
+$("message").textContent=text;
+new bootstrap.Toast($("toast")).show();
+}
+function changeTime(){
+style.time=$("newTime").value;
+save("Tiempo actualizado. Tu guía se adaptará a los minutos disponibles.");
+}
+function changeOutfit(){
+style.outfit=$("newOutfit").value;
+save("Outfit actualizado. Tu paleta se ajustará al nuevo color.");
+}
+function replaceProducts(){
+const missing=[...document.querySelectorAll(".missing:checked")].map(x=>x.value);
+if(!missing.length)return notify("Selecciona un producto faltante.");
+const remaining=kit.products.filter(p=>!missing.includes(p));
+if(!remaining.length)return notify("Conserva al menos un producto para crear tu look.");
+$("alternatives").innerHTML=missing.map(p=>{
+const substitute=(alternatives[p]||[]).find(x=>remaining.includes(x));
+return `<p><b>${catalog[p]}:</b> ${substitute?"Adapta el paso utilizando "+catalog[substitute]:"Omite este producto y continúa con los disponibles."}</p>`;
+}).join("");
+kit.products=remaining;
+save("Productos actualizados correctamente.");
+}
+function back(){location.href="my-glam.html"}
+init();
+</script>
+</body>
+</html>
